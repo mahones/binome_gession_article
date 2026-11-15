@@ -24,10 +24,18 @@ class StoreCategoryRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:255', 'unique:categories,slug'],
+            'slug' => ['sometimes', 'string', 'max:255', 'unique:categories,slug'],
             'description' => ['nullable', 'string'],
             'parent_id' => ['nullable', 'exists:categories,id'],
-            'user_id' => ['required', 'exists:users,id'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'name.required' => 'The name field is required.',
+            'slug.unique' => 'The slug has already been taken.',
+            'parent_id.exists' => 'The selected parent category does not exist.',
         ];
     }
 }

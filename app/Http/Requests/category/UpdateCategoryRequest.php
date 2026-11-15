@@ -27,7 +27,15 @@ class UpdateCategoryRequest extends FormRequest
             'slug' => ['sometimes', 'string', 'max:255', 'unique:categories,slug,' . $this->category->id],
             'description' => ['sometimes', 'string'],
             'parent_id' => ['sometimes', 'exists:categories,id'],
-            'user_id' => ['sometimes', 'exists:users,id'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'name.required' => 'The name field is required.',
+            'slug.unique' => 'The slug has already been taken.',
+            'parent_id.exists' => 'The selected parent category does not exist.',
         ];
     }
 }

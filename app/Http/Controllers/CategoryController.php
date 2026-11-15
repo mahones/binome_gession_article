@@ -15,7 +15,7 @@ class CategoryController extends Controller
     public function index()
     {
         $categories = Category::orderByDesc('created_at')->get();
-        return view('categories.index', compact('categories'));
+        return view('public.categories.index', compact('categories'));
     }
 
     /**
@@ -23,7 +23,7 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        return view('categories.create');
+        return view('public.categories.create');
     }
 
     /**
@@ -31,32 +31,19 @@ class CategoryController extends Controller
      */
     public function store(StoreCategoryRequest $request)
     {
+        $user = auth()->user();
+        $request->merge(['user_id' => $user->id]);
         Category::create($request->validated());
         return redirect()->route('categories.index')->with('success', 'Category created successfully.');
         
     }
-
-    // public function store(Request $request)
-    // {
-    //     $validatedData = $request->validate([
-    //         'name' => 'required|string|max:255',
-    //         'slug' => 'required|string|max:255|unique:categories,slug',
-    //         'description' => 'nullable|string',
-    //         'parent_id' => 'nullable|exists:categories,id',
-    //         'user_id' => 'required|exists:users,id',
-    //     ]);
-
-    //     Category::create($validatedData);
-
-    //     return redirect()->route('categories.index')->with('success', 'Category created successfully.');
-    // }
 
     /**
      * Display the specified resource.
      */
     public function show(Category $category)
     {
-        return view('categories.show', compact('category'));
+        return view('public.categories.show', compact('category'));
     }
 
     /**
@@ -64,7 +51,11 @@ class CategoryController extends Controller
      */
     public function edit(Category $category)
     {
-        return view('categories.edit', compact('category'));
+        $user = auth()->user();
+        if ($category->user_id !== $user->id) {
+            return redirect()->route('categories.index')->with('error', 'You are not the owner of this category.');
+        }
+        return view('public.categories.edit', compact('category'));
     }
 
     /**
@@ -72,6 +63,10 @@ class CategoryController extends Controller
      */
     public function update(UpdateCategoryRequest $request, Category $category)
     {
+        $user = auth()->user();
+        if ($category->user_id !== $user->id) {
+            return redirect()->route('categories.index')->with('error', 'You are not the owner of this category.');
+        }
         $category->update($request->validated());
         return redirect()->route('categories.index')->with('success', 'Category updated successfully.');
     }
@@ -81,6 +76,10 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
+        $user = auth()->user();
+        if ($category->user_id !== $user->id) {
+            return redirect()->route('categories.index')->with('error', 'You are not the owner of this category.');
+        }
         $category->delete();
         return redirect()->route('categories.index')->with('success', 'Category deleted successfully.');
     }

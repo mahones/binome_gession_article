@@ -17,18 +17,16 @@ class Article extends Model
         'body',
         'image',
         'is_published',
-        'category_id',
         'user_id',
     ];
 
     protected $hidden = [
         'user_id',
-        'category_id',
     ];
 
-    public function category()
+    public function categories()
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsToMany(Category::class, 'article_category', 'article_id', 'category_id');
     }
     public function user()
     {

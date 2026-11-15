@@ -8,7 +8,7 @@
             <div class="bg-white p-6 shadow-sm sm:rounded-lg">
                 <form method="POST" action="{{ route('categories.store') }}" class="space-y-6">
                     @csrf
-                    @include('categories._form')
+                    @include('public.categories._form')
                     <div class="flex items-center gap-4">
                         <button type="submit" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
                             Créer

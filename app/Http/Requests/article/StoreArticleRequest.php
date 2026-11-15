@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Http\Requests\article;
+
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreArticleRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'title' => ['required', 'string', 'max:255'],
+            'slug' => ['sometimes', 'string', 'max:255', 'unique:articles,slug'],
+            'body' => ['required', 'string'],
+            'image' => ['nullable', 'image', 'max:2048'],
+            'is_published' => ['boolean'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'title.required' => 'The title field is required.',
+            'slug.unique' => 'The slug has already been taken.',
+            'body.required' => 'The body field is required.',
+            'image.image' => 'The image must be an image file.',
+            'image.max' => 'The image may not be greater than 2MB.',
+        ];
+    }
+}

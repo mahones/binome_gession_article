@@ -18,7 +18,6 @@ return new class extends Migration
             $table->text('body');
             $table->string('image')->nullable();
             $table->boolean('is_published')->default(false);
-            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->timestamps();
         });
