@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Articles\StoreAction;
+use App\Actions\Articles\UpdateAction;
 use App\Models\Article;
 use App\Models\Category;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\article\StoreArticleRequest;
 use App\Http\Requests\article\UpdateArticleRequest;
 
@@ -31,11 +33,10 @@ class ArticleController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreArticleRequest $request)
+    public function store(StoreArticleRequest $request, StoreAction $action)
     {
-        $user = auth()->user();
-        $request->merge(['user_id' => $user->id]);
-        Article::create($request->validated());
+        $action->execute($request->validated(), auth()->id(), $request->file('image'));
+
         return redirect()->route('articles.index')->with('success', 'Article created successfully.');
     }
 
@@ -60,13 +61,14 @@ class ArticleController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateArticleRequest $request, Article $article)
+    public function update(UpdateArticleRequest $request, Article $article, UpdateAction $action)
     {
-        $user = auth()->user();
-        if ($article->user_id !== $user->id) {
+        if ($article->user_id !== auth()->id()) {
             return redirect()->route('articles.index')->with('error', 'You are not the owner of this article.');
         }
-        $article->update($request->validated());
+
+        $action->execute($article, $request->validated(), $request->file('image'));
+
         return redirect()->route('articles.index')->with('success', 'Article updated successfully.');
     }
 
@@ -75,6 +77,10 @@ class ArticleController extends Controller
      */
     public function destroy(Article $article)
     {
+        // Supprime aussi le fichier image du disque
+        if ($article->image) {
+            Storage::disk('public')->delete($article->image);
+        }
         $article->delete();
         return redirect()->route('articles.index')->with('success', 'Article deleted successfully.');
     }

@@ -24,10 +24,12 @@ class StoreArticleRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'slug' => ['sometimes', 'string', 'max:255', 'unique:articles,slug'],
+            'slug' => ['nullable', 'string', 'max:255', 'unique:articles,slug'],
             'body' => ['required', 'string'],
             'image' => ['nullable', 'image', 'max:2048'],
             'is_published' => ['boolean'],
+            'categories' => ['nullable', 'array'],
+            'categories.*' => ['integer', 'exists:categories,id'],
         ];
     }
 
@@ -39,6 +41,7 @@ class StoreArticleRequest extends FormRequest
             'body.required' => 'The body field is required.',
             'image.image' => 'The image must be an image file.',
             'image.max' => 'The image may not be greater than 2MB.',
+            'categories.*.exists' => 'One of the selected categories does not exist.',
         ];
     }
 }
