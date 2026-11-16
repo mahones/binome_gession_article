@@ -48,13 +48,13 @@
                                         <td class="px-4 py-3">{{ $category->created_at?->format('d/m/Y') }}</td>
                                         <td class="px-4 py-3">
                                             <div class="flex flex-wrap gap-3">
-                                                <a href="{{ route('categories.show', $category) }}" class="text-indigo-600 hover:underline">Voir</a>
+                                                <a href="{{ route('categories.show', $category) }}" class="rounded-md border border-gray-300 px-3 py-1 text-xs font-semibold text-gray-700 hover:bg-gray-50">Voir</a>
                                                 @auth
-                                                    <a href="{{ route('categories.edit', $category) }}" class="text-indigo-600 hover:underline">Modifier</a>
+                                                    <a href="{{ route('categories.edit', $category) }}" class="rounded-md bg-indigo-600 px-3 py-1 text-xs font-semibold text-white hover:bg-indigo-500">Modifier</a>
                                                     <form method="POST" action="{{ route('categories.destroy', $category) }}" onsubmit="return confirm('Supprimer cette catégorie ?')">
                                                         @csrf
                                                         @method('DELETE')
-                                                        <button type="submit" class="text-red-600 hover:underline">Supprimer</button>
+                                                        <button type="submit" class="rounded-md border border-red-600 px-3 py-1 text-xs font-semibold text-red-600 hover:bg-red-600 hover:text-white">Supprimer</button>
                                                     </form>
                                                 @endauth
                                             </div>

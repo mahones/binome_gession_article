@@ -64,12 +64,12 @@
                                     </p>
 
                                     @auth
-                                        <div class="mt-3 flex items-center gap-4 text-[11px] font-semibold">
-                                            <a href="{{ route('articles.edit', $article) }}" class="text-indigo-600 hover:underline">Modifier</a>
+                                        <div class="mt-3 flex items-center gap-2">
+                                            <a href="{{ route('articles.edit', $article) }}" class="border border-gray-300 px-3 py-1 text-[10px] font-bold uppercase text-gray-700 hover:bg-gray-100">Modifier</a>
                                             <form method="POST" action="{{ route('articles.destroy', $article) }}" onsubmit="return confirm('Supprimer cet article ?')">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="text-red-600 hover:underline">Supprimer</button>
+                                                <button type="submit" class="border border-red-600 px-3 py-1 text-[10px] font-bold uppercase text-red-600 hover:bg-red-600 hover:text-white">Supprimer</button>
                                             </form>
                                         </div>
                                     @endauth

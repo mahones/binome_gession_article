@@ -14,7 +14,7 @@
                         <button type="submit" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
                             Enregistrer
                         </button>
-                        <a href="{{ route('categories.index') }}" class="text-sm text-gray-600 hover:underline">Annuler</a>
+                        <a href="{{ route('categories.index') }}" class="rounded-md border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">Annuler</a>
                     </div>
                 </form>
             </div>

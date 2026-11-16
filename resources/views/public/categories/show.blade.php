@@ -7,7 +7,7 @@
 @section('header')
     <div class="flex items-center justify-between">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ $category->name }}</h2>
-        <a href="{{ route('categories.index') }}" class="text-sm text-indigo-600 hover:underline">Retour aux catégories</a>
+        <a href="{{ route('categories.index') }}" class="rounded-md border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">Retour aux catégories</a>
     </div>
 @endsection
 

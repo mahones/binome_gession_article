@@ -52,7 +52,7 @@
                     </div>
                 @endauth
 
-                <a href="{{ route('articles.index') }}" class="mt-8 inline-block text-xs font-bold text-red-600 hover:underline">← Retour aux articles</a>
+                <a href="{{ route('articles.index') }}" class="mt-8 inline-block border border-gray-300 px-4 py-2 text-xs font-bold uppercase text-gray-700 hover:bg-gray-100">← Retour aux articles</a>
             </article>
 
             {{-- ============ Barre latérale ============ --}}
